@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>65 Custom Print · Growth Plan</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--paper:#fff;--red:#c8102e;--red2:#9b0c24;--mute:#5e5e5e;--line:#e2e2e2;--soft:#f3f3f3}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+.slide{min-height:100vh;min-height:100dvh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(72px,9vh,110px) clamp(22px,6vw,110px) clamp(64px,8vh,96px);overflow:hidden}
+.dark{background:var(--ink);color:#fff}
+.redbg{background:var(--red);color:#fff}
+.soft{background:var(--soft)}
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+h1,h2,.big,.num,.kicker,.disp{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.005em;text-transform:uppercase;line-height:.95}
+h2{font-size:clamp(40px,6.4vw,92px);margin-bottom:.35em}
+h2 em{font-style:normal;color:var(--red)}
+.dark h2 em{color:#ff3b55}
+.eyebrow{font-family:Inter;font-weight:800;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:28px;height:3px;background:currentColor}
+.dark .eyebrow{color:#ff3b55}.redbg .eyebrow{color:#fff}
+.lead{font-size:clamp(17px,1.6vw,22px);color:var(--mute);max-width:760px}
+.dark .lead{color:#bdbdbd}
+.est{display:inline-block;font:700 11px/1 Inter;letter-spacing:.14em;text-transform:uppercase;border:1.5px solid currentColor;padding:5px 7px 4px;border-radius:3px;color:var(--mute);vertical-align:middle}
+.dark .est{color:#9a9a9a}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.dark .note{color:#8d8d8d}
+/* chrome */
+#bar{position:fixed;top:0;left:0;height:5px;background:var(--red);width:0;z-index:50;transition:width .35s ease}
+#brand{position:fixed;top:18px;left:clamp(22px,4vw,48px);z-index:40;height:30px;transition:filter .3s}
+#brand img{height:30px;display:block}
+body.ondark #brand{filter:invert(1)}
+#count{position:fixed;top:22px;right:clamp(22px,4vw,48px);z-index:40;font:700 12px Inter;letter-spacing:.18em;color:var(--mute)}
+body.ondark #count{color:#9a9a9a}
+#dots{position:fixed;right:clamp(10px,1.6vw,26px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:9px}
+#dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c9c9c9;cursor:pointer;padding:0;transition:all .25s}
+#dots button.on{background:var(--red);transform:scale(1.35)}
+body.ondark #dots button{background:#444}body.ondark #dots button.on{background:#ff3b55}
+#nav{position:fixed;bottom:18px;right:clamp(18px,3vw,40px);z-index:40;display:flex;gap:8px}
+#nav button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center}
+#nav button:hover{background:var(--red);border-color:var(--red);color:#fff}
+body.ondark #nav button{background:transparent;border-color:#555;color:#fff}
+.hint{position:fixed;bottom:26px;left:clamp(22px,4vw,48px);font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:#aaa;z-index:40}
+/* reveal */
+.slide .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.slide.in .rv{opacity:1;transform:none}
+.slide.in .rv:nth-child(2){transition-delay:.08s}.slide.in .rv:nth-child(3){transition-delay:.16s}.slide.in .rv:nth-child(4){transition-delay:.24s}.slide.in .rv:nth-child(5){transition-delay:.32s}
+/* title */
+.title .logo{width:min(520px,78vw);display:block;margin-bottom:clamp(30px,5vh,56px)}
+.title h1{font-size:clamp(54px,10vw,150px)}
+.title h1 span{color:var(--red)}
+.title .meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;color:var(--mute);font-size:15px}
+.stripe{position:absolute;right:0;top:0;bottom:0;width:clamp(10px,1.4vw,18px);background:var(--red)}
+/* stat grid */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(24px,4vh,44px)}
+.stat{border-top:4px solid var(--ink);padding-top:16px}
+.dark .stat{border-color:#fff}
+.stat.r{border-color:var(--red)}
+.stat .num{font-size:clamp(48px,6vw,88px)}
+.stat .num.red{color:var(--red)}
+.dark .stat .num.red{color:#ff3b55}
+.stat p{font-size:15px;color:var(--mute);margin-top:8px;max-width:300px}
+.dark .stat p{color:#bdbdbd}
+/* market */
+.mkt{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.mbar{margin:14px 0}
+.mbar .lab{display:flex;justify-content:space-between;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.mbar .lab b{font-family:Anton;font-weight:400;font-size:26px;letter-spacing:0}
+.track{height:54px;background:#1c1c1c;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:#fff;width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.fill.red{background:#ff3b55}
+.fill.g{background:#7a7a7a}
+.callout{border-left:6px solid #ff3b55;padding:8px 0 8px 26px}
+.callout .disp{font-size:clamp(90px,14vw,210px);color:#ff3b55;line-height:.85}
+.callout p{font-size:clamp(18px,1.8vw,24px);color:#ddd;margin-top:14px;max-width:440px}
+/* segments */
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,22px);margin-top:12px}
+.seg{border:2px solid var(--ink);padding:20px 20px 18px;position:relative;background:#fff}
+.seg .n{font-family:Anton;font-size:clamp(34px,3.4vw,50px);line-height:1}
+.seg h4{font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin:8px 0 4px}
+.seg p{font-size:13.5px;color:var(--mute)}
+.seg .tam{position:absolute;top:16px;right:16px;font:800 13px Inter;color:var(--red)}
+.seg .sbar{height:6px;background:var(--soft);margin-top:14px}
+.seg .sbar i{display:block;height:100%;background:var(--red);width:0;transition:width 1.2s ease .2s}
+/* advantage */
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid #fff;margin-top:10px}
+.adv>div{padding:22px 20px 20px 0;border-bottom:1px solid #333}
+.adv .num{font-size:clamp(46px,5.4vw,80px);color:#fff}
+.adv .num small{font-size:.45em;color:#ff3b55;margin-left:4px}
+.adv h4{font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin:8px 0 4px;color:#ff3b55}
+.adv p{font-size:14px;color:#bbb;max-width:270px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{border:1.5px solid #fff;border-radius:40px;padding:9px 16px;font-weight:700;font-size:14px}
+.pill.r{background:#ff3b55;border-color:#ff3b55}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:clamp(13px,1.1vw,15px)}
+.tbl th{font:800 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:10px 12px;border-bottom:3px solid var(--ink);vertical-align:bottom}
+.tbl td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-weight:800}
+.tbl .hl{background:#fff3f5}
+.dark .tbl th{border-color:#fff}.dark .tbl td{border-color:#2a2a2a}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* share bars */
+.share{display:grid;grid-template-columns:minmax(150px,240px) 1fr 70px;gap:10px 18px;align-items:center;margin-top:10px}
+.share .s-l{font-weight:700;font-size:15px}
+.share .s-l small{display:block;font-weight:500;color:var(--mute);font-size:12.5px}
+.share .s-t{height:30px;background:var(--soft);position:relative}
+.share .s-t i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0;transition:width 1.1s ease}
+.share .s-t i.r{background:var(--red)}
+.share .s-v{font-family:Anton;font-size:26px;text-align:right}
+/* timeline chart */
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,28px);align-items:end;height:min(46vh,400px);border-bottom:3px solid var(--ink);margin-top:20px;position:relative}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.col .bars{display:flex;gap:6px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.col .b{width:min(58px,42%);background:var(--ink);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);position:relative}
+.col .b.st{background:transparent;border:2px dashed var(--red);border-bottom:0}
+.col .b.base.goal{background:var(--red)}
+.col .v{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-family:Anton;font-size:clamp(17px,1.9vw,28px);white-space:nowrap;padding-bottom:6px}
+.col .b.st .v{color:var(--red);font-size:clamp(13px,1.3vw,18px)}
+.goal-line{position:absolute;left:0;right:0;border-top:2px dashed var(--red);z-index:0}
+.goal-line span{position:absolute;right:0;top:-24px;font:800 11px Inter;letter-spacing:.14em;color:var(--red)}
+.xlab{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,28px);margin-top:10px;text-align:center}
+.xlab div{font:800 13px Inter;letter-spacing:.08em;text-transform:uppercase}
+.xlab small{display:block;font-weight:500;color:var(--mute);letter-spacing:0;text-transform:none;font-size:12px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:var(--ink)}
+.legend i.st{background:transparent;border:2px dashed var(--red)}
+.years{display:flex;gap:clamp(16px,3vw,40px);flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--mute)}
+.years b{font-family:Anton;font-weight:400;font-size:26px;color:var(--ink);margin-right:6px}
+/* funnel */
+.fun{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.fstep{margin:0 auto 8px;background:#fff;color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:14px 22px;clip-path:polygon(0 0,100% 0,97% 100%,3% 100%)}
+.fstep .disp{font-size:clamp(26px,3vw,42px)}
+.fstep span{font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+.fstep.r{background:#ff3b55;color:#fff}
+.weekly{border:2px solid #fff;padding:24px}
+.weekly h4{font:800 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:#ff3b55;margin-bottom:10px}
+.wk{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #333;padding:11px 0;gap:16px}
+.wk:last-child{border:0}
+.wk b{font-family:Anton;font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1}
+.wk span{color:#ccc;font-size:14px;text-align:right}
+/* boosters */
+.boost{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-left:2px solid var(--ink);border-top:2px solid var(--ink)}
+.boost>div{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:16px 16px 18px;background:#fff;transition:background .2s}
+.boost>div:hover{background:var(--ink);color:#fff}
+.boost .i{font-family:Anton;color:var(--red);font-size:24px;line-height:1}
+.boost h4{font-size:15px;font-weight:800;margin:6px 0 4px;line-height:1.2}
+.boost p{font-size:13px;color:var(--mute)}
+.boost>div:hover p{color:#ccc}
+.boost .feat{background:var(--red);color:#fff;grid-column:span 2}
+.boost .feat .i{color:#fff}.boost .feat p{color:#ffe1e6}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:14px}
+.cal .m{font:800 11px Inter;text-align:center;letter-spacing:.08em;color:var(--mute);padding-bottom:6px}
+.cal .ev{background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .ev.r{background:var(--red)}
+.cal .ev small{font-weight:500;opacity:.75;margin-left:6px}
+/* ads */
+.ads{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,2vw,24px);margin:8px 0 30px}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px)}
+.sc{border:2px solid var(--ink);padding:20px}
+.sc.base{background:var(--ink);color:#fff;transform:translateY(-8px);box-shadow:8px 8px 0 var(--red)}
+.sc h4{font:800 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.sc.base h4{color:#ff3b55}
+.sc .disp{font-size:clamp(44px,4.6vw,68px);margin:6px 0 2px}
+.sc .row{display:flex;justify-content:space-between;font-size:13.5px;border-top:1px solid var(--line);padding:7px 0}
+.sc.base .row{border-color:#333}
+.sc .row b{font-weight:800}
+/* channels */
+.chan{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.4vw,18px)}
+.ch{background:#151515;padding:20px 20px 18px;border-top:3px solid #ff3b55}
+.ch h4{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2vw,28px);line-height:1}
+.ch p{font-size:13.5px;color:#bbb;margin:8px 0 10px}
+.ch .who{font:700 11px Inter;letter-spacing:.1em;text-transform:uppercase;color:#888}
+.ladder{display:flex;gap:6px;margin-top:20px;align-items:flex-end}
+.ladder div{flex:1;background:#fff;color:var(--ink);padding:10px 12px;font-weight:800;font-size:13px}
+.ladder div:nth-child(1){height:44px}.ladder div:nth-child(2){height:58px}.ladder div:nth-child(3){height:72px}.ladder div:nth-child(4){height:86px}.ladder div:nth-child(5){height:100px;background:#ff3b55;color:#fff}
+/* 90 day */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:14px}
+.ph{padding:0 18px 0 0;position:relative}
+.ph .dot{width:22px;height:22px;border-radius:50%;background:var(--red);border:5px solid #fff;box-shadow:0 0 0 2px var(--red);position:relative;z-index:2}
+.phases:before{content:"";position:absolute;left:0;right:0;top:10px;height:3px;background:var(--ink)}
+.ph .wks{font:800 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:16px 0 4px}
+.ph h4{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(24px,2.3vw,34px);line-height:1;margin-bottom:12px}
+.ph .who{font:800 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.ph ul{list-style:none;font-size:13.5px}
+.ph li{padding:3px 0 3px 14px;position:relative}
+.ph li:before{content:"";position:absolute;left:0;top:11px;width:6px;height:2px;background:var(--red)}
+.ph .res{margin-top:12px;background:var(--soft);padding:10px 12px;font-size:13px;font-weight:700}
+.goals{display:flex;flex-wrap:wrap;gap:10px 34px;margin:6px 0 26px}
+.goals div{font-size:14px;color:var(--mute)}
+.goals b{font-family:Anton;font-weight:400;font-size:clamp(30px,3vw,44px);color:var(--ink);display:block;line-height:1}
+.goals .r b{color:var(--red)}
+/* decision */
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.dc{padding:26px;border:2px solid #fff}
+.dc.go{background:#ff3b55;border-color:#ff3b55}
+.dc .disp{font-size:clamp(40px,4vw,60px)}
+.dc h4{font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin:10px 0 6px;opacity:.85}
+.dc p{font-size:16px;font-weight:600}
+.rhythm{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;margin-top:30px;color:#bbb;font-size:15px}
+.rhythm b{color:#fff;display:block;font-family:Anton;font-weight:400;font-size:24px;text-transform:uppercase}
+/* together */
+.tog{display:grid;grid-template-columns:1fr 70px 1fr;align-items:stretch;gap:0;margin-top:10px}
+.side{padding:clamp(20px,3vw,36px);border:3px solid var(--ink)}
+.side.us{background:var(--ink);color:#fff}
+.side h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.2vw,48px);line-height:1;margin-bottom:4px}
+.side .sub{font:800 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.side.us .sub{color:#ff3b55}
+.side ul{list-style:none;columns:2;column-gap:18px}
+.side li{font-weight:600;font-size:15px;padding:6px 0;break-inside:avoid;border-bottom:1px solid var(--line)}
+.side.us li{border-color:#2c2c2c}
+.plus{display:grid;place-items:center;font-family:Anton;font-size:56px;color:var(--red)}
+.score{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700}
+.score span{background:var(--soft);padding:8px 14px;font-size:14px}
+.terms{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center}
+.terms .tag{background:var(--red);color:#fff;padding:10px 16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+a.link{color:var(--red);font-weight:800;text-decoration:none;border-bottom:2px solid var(--red)}
+/* next */
+.next{counter-reset:n;list-style:none;margin-top:10px;max-width:980px}
+.next li{counter-increment:n;display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:baseline;border-top:1px solid #ffffff55;padding:16px 0}
+.next li:before{content:"0" counter(n);font-family:Anton;font-size:46px;line-height:1}
+.next b{font-size:clamp(19px,1.9vw,26px);display:block}
+.next span{color:#ffe1e6;font-size:15px}
+/* competitors */
+.comp-card{border:2px dashed #bbb;padding:clamp(24px,4vw,48px);text-align:center;background:#fff}
+.comp-card .disp{font-size:clamp(40px,5vw,72px);color:#ccc}
+.ctab td .sc-bar{height:8px;background:var(--red);margin-top:6px}
+.take{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}
+.take>div{border-top:4px solid #ff3b55;padding-top:14px}
+.take .disp{font-size:42px;color:#ff3b55}
+.take h4{font-size:18px;margin:6px 0}
+.take p{color:#bbb;font-size:14.5px}
+/* responsive */
+@media (max-width:1000px){.boost{grid-template-columns:repeat(2,1fr)}.boost .feat{grid-column:span 2}.chan{grid-template-columns:repeat(2,1fr)}.segs{grid-template-columns:repeat(2,1fr)}.ads{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+ html{scroll-snap-type:y proximity}
+ .slide{padding:78px 20px 84px;justify-content:flex-start}
+ .slide.center-m{justify-content:center}
+ #dots{display:none}.hint{display:none}
+ #brand img{height:24px}
+ .mkt,.fun{grid-template-columns:1fr}
+ .segs,.chan,.scen,.dec,.take{grid-template-columns:1fr}
+ .sc.base{transform:none}
+ .phases{grid-template-columns:1fr;gap:22px}.phases:before{display:none}.ph{padding:0 0 0 0}
+ .tog{grid-template-columns:1fr}.plus{font-size:40px;padding:6px 0}
+ .side ul{columns:1}
+ .share{grid-template-columns:1fr 60px}.share .s-l{grid-column:1/-1;margin-top:6px}
+ .boost{grid-template-columns:1fr}.boost .feat{grid-column:auto}
+ .cal{grid-template-columns:repeat(6,1fr)}.cal .m{display:none}
+ .cal .ev{grid-column:auto !important;grid-row:auto !important;white-space:normal;grid-column:span 6 !important}
+ .chart{height:300px}
+ .col .b{width:44%}
+ .xlab div{font-size:11px}.xlab small{font-size:10px}
+ .next li{grid-template-columns:56px 1fr}.next li:before{font-size:34px}
+ .adv>div{padding-right:0}
+ #nav button{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide .rv,.fill,.col .b,.share .s-t i,.seg .sbar i{transition:none}}
+@media print{html{scroll-snap-type:none}#bar,#dots,#nav,#brand,#count,.hint{display:none}.slide{page-break-after:always}.slide .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<a id="brand" href="#s1" aria-label="Back to start"><img src="data:image/jpeg;base64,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" alt="65 Custom Print LLC"></a>
+<div id="count">01 / 18</div>
+<nav id="dots" aria-label="Slides"></nav>
+<div id="nav"><button id="prev" aria-label="Previous slide">&#8593;</button><button id="next" aria-label="Next slide">&#8595;</button></div>
+<div class="hint">← → or scroll</div>
+
+<!-- 1 TITLE -->
+<section class="slide title center-m" id="s1">
+ <div class="stripe"></div>
+ <div class="wrap">
+  <img class="logo rv" src="data:image/jpeg;base64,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" alt="65 Custom Print LLC">
+  <h1 class="rv">The road to <span>$1M</span></h1>
+  <p class="lead rv" style="margin-top:22px">A growth opportunity &amp; plan for 65 Custom Print: more buyers seeing you, faster quotes, easier reorders.</p>
+  <div class="meta rv"><span>Working session · December 1, 2026</span><span>Prepared with Jake</span></div>
+ </div>
+</section>
+
+<!-- 2 STARTING POINT -->
+<section class="slide" id="s2">
+ <div class="wrap">
+  <div class="eyebrow rv">The starting point</div>
+  <h2 class="rv">A strong base. <em>Lots of room.</em></h2>
+  <div class="stats rv">
+   <div class="stat"><div class="num">$110K</div><p>A year in sales today, mostly from one main customer</p></div>
+   <div class="stat"><div class="num">~50%</div><p>Gross margin on that work</p></div>
+   <div class="stat r"><div class="num red">1,000s</div><p>Other buyers who haven't heard from you yet</p></div>
+  </div>
+  <div class="pills rv" style="margin-top:34px">
+   <span class="pill" style="border-color:var(--ink)">Approved NY State &amp; NYC vendor</span>
+   <span class="pill" style="border-color:var(--ink)">Certified NYC M/WBE</span>
+   <span class="pill" style="border-color:var(--ink)">Black-owned</span>
+   <span class="pill r" style="color:#fff">+ a growth engine on top</span>
+  </div>
+ </div>
+</section>
+
+<!-- 3 OPPORTUNITY -->
+<section class="slide dark" id="s3">
+ <div class="wrap mkt">
+  <div>
+   <div class="eyebrow rv">The opportunity</div>
+   <h2 class="rv" style="font-size:clamp(38px,4.8vw,70px)">A $42M market <em>in your backyard</em></h2>
+   <div class="rv">
+    <div class="mbar"><div class="lab"><span>TAM · six NY segments</span><b>~$42M / yr</b></div><div class="track"><div class="fill g" data-w="100"></div></div></div>
+    <div class="mbar"><div class="lab"><span>SAM · reachable from NYC</span><b>~$24M / yr</b></div><div class="track"><div class="fill" data-w="57"></div></div></div>
+    <div class="mbar"><div class="lab"><span>Goal · $1M in annual sales</span><b style="color:#ff3b55">$1M</b></div><div class="track"><div class="fill red" data-w="2.4"></div></div></div>
+   </div>
+   <p class="note rv"><span class="est">Estimates</span>&nbsp; Year-3 base case (SOM): ~$1.3M new, about 5% of SAM.</p>
+  </div>
+  <div class="callout rv">
+   <div class="disp">~4%</div>
+   <p>$1M is only about 4% of the market you can reach. You don't need to win much of it, just be seen, quote fast and make reordering easy.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 4 WHO BUYS -->
+<section class="slide" id="s4">
+ <div class="wrap">
+  <div class="eyebrow rv">Who buys</div>
+  <h2 class="rv">Thousands of buyers. <em>Every season.</em></h2>
+  <div class="segs rv">
+   <div class="seg"><span class="tam">$10.8M</span><div class="n">~1,800</div><h4>NYC public schools</h4><p>Spirit wear, clubs, events, graduation, staff · ~$6k each</p><div class="sbar"><i data-w="83"></i></div></div>
+   <div class="seg"><span class="tam">$13.0M</span><div class="n">~2,600</div><h4>Public schools outside NYC</h4><p>~$5k each</p><div class="sbar"><i data-w="100"></i></div></div>
+   <div class="seg"><span class="tam">$8.6M</span><div class="n">~2,150</div><h4>Charter &amp; private schools</h4><p>350 charter + ~1,800 private, statewide · ~$4k each</p><div class="sbar"><i data-w="66"></i></div></div>
+   <div class="seg"><span class="tam">$5.7M</span><div class="n">286</div><h4>Colleges &amp; universities</h4><p>Departments, clubs, orientation, events · ~$20k each</p><div class="sbar"><i data-w="44"></i></div></div>
+   <div class="seg"><span class="tam">$2.5M</span><div class="n">~1,000</div><h4>NYC youth programs</h4><p>DYCD COMPASS &amp; Beacon, PTAs, camps · ~$2.5k each</p><div class="sbar"><i data-w="19"></i></div></div>
+   <div class="seg"><span class="tam">$1.7M</span><div class="n">~34</div><h4>NYC agencies</h4><p>Parks, NYPD, FDNY, DSNY, H+H, DYCD · ~$50k each</p><div class="sbar"><i data-w="13"></i></div></div>
+  </div>
+  <p class="note rv"><span class="est">Estimates</span>&nbsp; Annual apparel spend (TAM) per segment shown in red. Plus PTAs, booster clubs, churches, leagues and small businesses. Not included: the ~$25M/yr DOE sports-uniform contract, a longer-term opportunity.</p>
+ </div>
+</section>
+
+<!-- 5 WHY YOU WIN -->
+<section class="slide dark" id="s5">
+ <div class="wrap">
+  <div class="eyebrow rv">Why 65 Custom Print wins</div>
+  <h2 class="rv">Buyers can say yes <em>faster</em> to you</h2>
+  <div class="adv rv">
+   <div><div class="num">$1.5M</div><h4>NYC M/WBE · no formal bid</h4><p>City agencies can buy from a City-certified M/WBE without a formal bid, up to $1.5M per contract</p></div>
+   <div><div class="num">$50K<small>vs $25K</small></div><h4>DOE principal direct buy</h4><p>A principal can buy directly up to $50k from a certified M/WBE (goods outside existing DOE contracts)</p></div>
+   <div><div class="num">$30K</div><h4>One quote is enough</h4><p>DOE simplified purchase for a certified M/WBE</p></div>
+   <div><div class="num">10%</div><h4>Bid price preference</h4><p>For certified M/WBEs in DOE best-value bids</p></div>
+   <div><div class="num">$1.5M</div><h4>NY State discretionary</h4><p>State agencies can buy from a certified MWBE without a competitive bid (raised from $750k in 2025)</p></div>
+  </div>
+  <div class="pills rv">
+   <span class="pill r">Certified NYC M/WBE · Black-owned</span><span class="pill">Registered city &amp; state vendor</span><span class="pill">Local pickup &amp; delivery</span><span class="pill">Rush jobs · 24-hour quotes</span><span class="pill">Small minimums</span><span class="pill">A real person</span>
+  </div>
+ </div>
+</section>
+
+<!-- 6 COMPETITION -->
+<section class="slide" id="s6">
+ <div class="wrap">
+  <div class="eyebrow rv">Competition</div>
+  <h2 class="rv">Big players, <em>clear gaps</em></h2>
+  <div class="scroll-x rv">
+  <table class="tbl">
+   <thead><tr><th>Type</th><th>Examples</th><th>How they win</th><th>Where the gap is</th></tr></thead>
+   <tbody>
+    <tr><td>National online stores</td><td>Custom Ink, Vistaprint, Bonfire</td><td>Slick design tools, group orders, fundraisers, heavy advertising</td><td>No local relationship, no M/WBE status, not set up for purchase orders</td></tr>
+    <tr><td>Team &amp; school store platforms</td><td>SquadLocker, BSN Sports, Jostens Mascot Shop, Secondslide</td><td>Always-open stores, free setup, cash back to schools (Jostens lists 10%)</td><td>Standard catalogs, slower custom work, not local</td></tr>
+    <tr><td>DOE uniform contract holders</td><td>MJM Uniforms, Vanguard Direct, DRN's Corp, United Supply</td><td>Hold the citywide sports-uniform contract (~$25.2M a year)</td><td>Focused on uniforms, not spirit wear, clubs, events or graduation</td></tr>
+    <tr class="hl"><td>Local print shops</td><td>Many small shops</td><td>Local, personal</td><td>Weak online: only 1 of 61 shops with a schools page reached Google's top 20 for school spirit wear</td></tr>
+   </tbody>
+  </table>
+  </div>
+ </div>
+</section>
+
+<!-- 7 WINNABLE -->
+<section class="slide soft" id="s7">
+ <div class="wrap">
+  <div class="eyebrow rv">Where you can win</div>
+  <h2 class="rv">Small shares, <em>real accounts</em></h2>
+  <p class="lead rv">Winnable share in about 3 years <span class="est">Est.</span></p>
+  <div class="share rv" style="margin-top:22px">
+   <div class="s-l">NYC agencies<small>M/WBE no-bid method</small></div><div class="s-t"><i class="r" data-w="100"></i></div><div class="s-v">12%</div>
+   <div class="s-l">NYC schools<small>~108 schools · direct buy, one quote</small></div><div class="s-t"><i class="r" data-w="50"></i></div><div class="s-v">6%</div>
+   <div class="s-l">NYC youth programs<small>~40 programs · no dominant vendor</small></div><div class="s-t"><i data-w="33"></i></div><div class="s-v">4%</div>
+   <div class="s-l">Charter &amp; private<small>~43 schools · webstores, speed</small></div><div class="s-t"><i data-w="33"></i></div><div class="s-v">4%</div>
+   <div class="s-l">Colleges<small>~2 accounts · departments, clubs</small></div><div class="s-t"><i data-w="25"></i></div><div class="s-v">3%</div>
+   <div class="s-l">Non-NYC public schools<small>~13 schools near NYC</small></div><div class="s-t"><i data-w="17"></i></div><div class="s-v">2%</div>
+  </div>
+  <p class="note rv">Plus about 30 community, church, league and small-business accounts: easy first orders and referrals.</p>
+ </div>
+</section>
+
+<!-- 8 COMPETITOR DEEP DIVE -->
+<section class="slide soft" id="s-comp">
+ <div class="wrap">
+  <div class="eyebrow rv">Competitor deep dive</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">Who's already doing this <em>in New York</em></h2>
+  <div class="comp-card rv"><div class="disp">Coming up</div><p class="lead" style="margin:12px auto 0">A closer look at New York printers already selling to schools and agencies, how big they've grown, and what that means for 65 Custom Print.</p></div>
+ </div>
+</section>
+
+
+<!-- 9 TARGETS -->
+<section class="slide" id="s-targets">
+ <div class="wrap">
+  <div class="eyebrow rv">Targets &amp; timeline</div>
+  <h2 class="rv" style="font-size:clamp(36px,5vw,72px)">$1M run-rate <em>by month 24</em></h2>
+  <div class="rv">
+   <div class="legend"><span><i></i>Base case · total annual run-rate</span><span><i class="st"></i>Stretch case (~$1M by month 15)</span><span class="est">Estimates</span></div>
+   <div class="chart" id="chart">
+    <div class="goal-line" data-v="1000"><span>$1M GOAL</span></div>
+    <div class="col"><div class="bars"><div class="b base" data-v="126"><span class="v">$126K</span></div><div class="b st" data-v="144"><span class="v">$144K</span></div></div></div>
+    <div class="col"><div class="bars"><div class="b base" data-v="198"><span class="v">$198K</span></div><div class="b st" data-v="313"><span class="v">$313K</span></div></div></div>
+    <div class="col"><div class="bars"><div class="b base" data-v="362"><span class="v">$362K</span></div><div class="b st" data-v="724"><span class="v">$724K</span></div></div></div>
+    <div class="col"><div class="bars"><div class="b base goal" data-v="1000"><span class="v">$1.0M</span></div><div class="b st" data-v="1900"><span class="v">$1.9M</span></div></div></div>
+    <div class="col"><div class="bars"><div class="b base" data-v="1400"><span class="v">$1.4M</span></div><div class="b st" data-v="3400"><span class="v">$3.4M</span></div></div></div>
+   </div>
+   <div class="xlab">
+    <div>90 days<small>6 accounts · &lt;1 order/wk</small></div>
+    <div>6 months<small>25 accounts · ~1/wk</small></div>
+    <div>12 months<small>60 accounts · ~3/wk</small></div>
+    <div>24 months<small>165 accounts · ~10/wk</small></div>
+    <div>36 months<small>240 accounts · ~15/wk</small></div>
+   </div>
+  </div>
+  <div class="years rv"><span><b>~$0.25M</b>Year 1 earned</span><span><b>~$0.7M</b>Year 2</span><span><b>~$1.25M</b>Year 3</span><span><b>~$400K</b>gross profit at $1M (35-45% margin)</span></div>
+ </div>
+</section>
+
+<!-- 10 FUNNEL -->
+<section class="slide dark" id="s-funnel">
+ <div class="wrap fun">
+  <div>
+   <div class="eyebrow rv">The funnel · Year 1</div>
+   <h2 class="rv" style="font-size:clamp(36px,4.6vw,66px)">Work backwards <em>from 60 accounts</em></h2>
+   <div class="rv">
+    <div class="fstep" style="width:100%"><span>Contacts reached</span><b class="disp">6,000</b></div>
+    <div class="fstep" style="width:88%"><span>Replies · 4%</span><b class="disp">240</b></div>
+    <div class="fstep" style="width:76%"><span>Quotes · half of replies</span><b class="disp">120</b></div>
+    <div class="fstep" style="width:64%"><span>Outbound accounts · 30%</span><b class="disp">36</b></div>
+    <div class="fstep r" style="width:52%"><span>+24 from ads, referrals, webstores</span><b class="disp">60</b></div>
+   </div>
+   <p class="note rv"><span class="est">Estimates</span>&nbsp; 4-step email sequence per contact. Year 2: ~10,500 contacts for 114 new accounts.</p>
+  </div>
+  <div class="weekly rv">
+   <h4>Every week · Year 1</h4>
+   <div class="wk"><b>~130</b><span>new contacts</span></div>
+   <div class="wk"><b>~520</b><span>emails, run by AI outreach</span></div>
+   <div class="wk"><b>~40</b><span>LinkedIn requests to agency &amp; program buyers</span></div>
+   <div class="wk"><b>~10</b><span>follow-up calls, warm leads only</span></div>
+   <div class="wk"><b>~4</b><span>quotes sent, all sources</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 BOOSTERS -->
+<section class="slide" id="s-boost">
+ <div class="wrap">
+  <div class="eyebrow rv">Conversion boosters</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">Make yes <em>the easy answer</em></h2>
+  <div class="boost rv">
+   <div class="feat"><div class="i">01</div><h4>Lead with the M/WBE badge &amp; "no formal bid"</h4><p>On the site, quotes, emails and invoices. Removes the buyer's biggest worry: paperwork.</p></div>
+   <div><div class="i">02</div><h4>One-page procurement sheet</h4><p>IDs, W-9, certificate, insurance, terms. Forwardable in 30 seconds.</p></div>
+   <div><div class="i">03</div><h4>24-hour quotes</h4><p>AI drafts, you approve.</p></div>
+   <div><div class="i">04</div><h4>Free mockups</h4><p>Buyers say yes to what they can see.</p></div>
+   <div><div class="i">05</div><h4>Free school webstores</h4><p>Cash back to the school or PTA (match or beat 10%).</p></div>
+   <div><div class="i">06</div><h4>Sample packs</h4><p>Tee, hoodie, tote. Quality is believed when it's held.</p></div>
+   <div><div class="i">07</div><h4>Case studies</h4><p>PS 329, PS 188, Rachel Carson HS.</p></div>
+   <div><div class="i">08</div><h4>Seasonal offers</h4><p>Outreach 8-10 weeks before each peak.</p></div>
+   <div><div class="i">09</div><h4>Reorder reminders</h4><p>60-90 days after each order, one tap to repeat.</p></div>
+   <div><div class="i">10</div><h4>Referral rewards</h4><p>Warm intros close far better than cold email.</p></div>
+   <div><div class="i">11</div><h4>Show up in person</h4><p>DOE vendor fairs, SBS M/WBE matchmaking.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 12 CALENDAR -->
+<section class="slide soft" id="s-cal">
+ <div class="wrap">
+  <div class="eyebrow rv">The selling calendar</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">Meet buyers <em>when budgets open</em></h2>
+  <div class="cal rv">
+   <div class="m">JAN</div><div class="m">FEB</div><div class="m">MAR</div><div class="m">APR</div><div class="m">MAY</div><div class="m">JUN</div><div class="m">JUL</div><div class="m">AUG</div><div class="m">SEP</div><div class="m">OCT</div><div class="m">NOV</div><div class="m">DEC</div>
+   <div class="ev r" style="grid-column:2/3">Black History Month<small>start Dec</small></div>
+   <div class="ev" style="grid-column:3/5">Spring sports &amp; spirit week<small>start Jan</small></div>
+   <div class="ev r" style="grid-column:4/7">Graduation<small>start Feb</small></div>
+   <div class="ev" style="grid-column:5/7">Field day<small>start Mar</small></div>
+   <div class="ev r" style="grid-column:6/9">Summer youth programs · DYCD<small>start Mar-Apr</small></div>
+   <div class="ev" style="grid-column:6/9">Back to school &amp; fall sports<small>start Jun</small></div>
+   <div class="ev" style="grid-column:9/11">Homecoming<small>start Jul</small></div>
+   <div class="ev" style="grid-column:10/12">Winter sports<small>start Sep</small></div>
+   <div class="ev r" style="grid-column:12/13">BHM &amp; spring planning</div>
+   <div class="ev r" style="grid-column:1/2">BHM planning</div>
+  </div>
+  <p class="note rv">Bars show buying windows; "start" is when outreach begins (8-10 weeks ahead).</p>
+ </div>
+</section>
+
+<!-- 13 GOOGLE ADS -->
+<section class="slide" id="s-ads">
+ <div class="wrap">
+  <div class="eyebrow rv">Google Ads opportunity</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">Start at $1,500 a month. <em>Scale what works.</em></h2>
+  <div class="ads stats rv" style="margin-top:6px">
+   <div class="stat"><div class="num">$1,500</div><p>Recommended monthly start</p></div>
+   <div class="stat"><div class="num">$4.50</div><p>Cost per click, NY · ~89k category searches/mo</p></div>
+   <div class="stat r"><div class="num red">~$714</div><p>Cost per new account (base)</p></div>
+   <div class="stat"><div class="num">~3.1x</div><p>First-year revenue vs. ad spend (base)</p></div>
+  </div>
+  <div class="scen rv">
+   <div class="sc"><h4>Pessimistic · $2k/mo</h4><div class="disp">~0.9x</div><div class="row"><span>Cost per click</span><b>$5.50</b></div><div class="row"><span>New accounts / mo</span><b>~1.3</b></div><div class="row"><span>Cost per account</span><b>~$1,500</b></div><div class="row"><span>Gross profit vs spend</span><b>~0.3x</b></div></div>
+   <div class="sc base"><h4>Base · $2k/mo</h4><div class="disp">~3.1x</div><div class="row"><span>Cost per click</span><b>$4.50</b></div><div class="row"><span>New accounts / mo</span><b>~2.8</b></div><div class="row"><span>Cost per account</span><b>~$714</b></div><div class="row"><span>Gross profit vs spend</span><b>~1.3x</b></div></div>
+   <div class="sc"><h4>Optimistic · $2k/mo</h4><div class="disp">~12x</div><div class="row"><span>Cost per click</span><b>$3.50</b></div><div class="row"><span>New accounts / mo</span><b>~6.9</b></div><div class="row"><span>Cost per account</span><b>~$292</b></div><div class="row"><span>Gross profit vs spend</span><b>~5.6x</b></div></div>
+  </div>
+  <p class="note rv"><span class="est">Estimates</span>&nbsp; Big number = first-year revenue vs. spend. Best for PTAs, teams, events, churches, community groups and small businesses. Adds ~15 accounts in year 1, ~30 in year 2.</p>
+ </div>
+</section>
+
+<!-- 14 CHANNELS -->
+<section class="slide dark" id="s-chan">
+ <div class="wrap">
+  <div class="eyebrow rv">More eyes, more buys</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">Be everywhere <em>buyers look</em></h2>
+  <div class="chan rv">
+   <div class="ch"><h4>Outbound email</h4><p>Principals, ADs, parent coordinators, PTA presidents, agency event leads</p><div class="who">Grok Bot · you approve quotes</div></div>
+   <div class="ch"><h4>LinkedIn</h4><p>Agency procurement &amp; program staff, case studies, M/WBE message</p><div class="who">Jake's team</div></div>
+   <div class="ch"><h4>Google Business &amp; reviews</h4><p>Full profile, photos, a review ask after every delivery</p><div class="who">You + Grok Bot</div></div>
+   <div class="ch"><h4>Instagram &amp; TikTok</h4><p>Prints being made, before &amp; after, school spirit days</p><div class="who">You shoot · Jake's team edits</div></div>
+   <div class="ch"><h4>Partnerships &amp; webstores</h4><p>Booster clubs, leagues, DYCD providers, churches; a free store per school</p><div class="who">Jake's team sets up · you print</div></div>
+   <div class="ch"><h4>Referrals &amp; events</h4><p>Rewards for intros; DOE vendor fairs, SBS M/WBE matchmaking, expos</p><div class="who">You attend · Jake's team preps</div></div>
+  </div>
+  <div class="rv" style="margin-top:26px"><div class="eyebrow" style="margin-bottom:6px">Upsell ladder</div>
+   <div class="ladder"><div>T-shirts</div><div>Hoodies &amp; crews</div><div>Polos, jackets, staff</div><div>Team uniforms</div><div>Promo items</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 15 90 DAYS -->
+<section class="slide" id="s-90">
+ <div class="wrap">
+  <div class="eyebrow rv">90-day plan · Dec 7 → early March</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">First 90 days</h2>
+  <div class="goals rv">
+   <div><b>~1,400</b>contacts</div><div><b>~55</b>replies</div><div><b>~40</b>quotes</div><div class="r"><b>6+</b>new accounts</div><div><b>3</b>webstores live</div><div><b>Ads</b>cost per account known</div>
+  </div>
+  <div class="phases rv">
+   <div class="ph"><div class="dot"></div><div class="wks">Weeks 1-2</div><h4>Foundation</h4><ul><li>Target lists, landing page, quote form, email sequences, procurement sheet</li><li>You: photos, IDs, certificates, 8-10 items &amp; a price grid</li></ul><div class="res">Landing page &amp; price grid ready</div></div>
+   <div class="ph"><div class="dot"></div><div class="wks">Weeks 3-4</div><h4>Soft launch</h4><ul><li>Outbound ~130 contacts/wk</li><li>Google Ads at $1,500/mo, Business Profile live</li><li>You: 24-hr quote approvals, 3 sample packs</li></ul><div class="res">First replies &amp; quotes</div></div>
+   <div class="ph"><div class="dot"></div><div class="wks">Weeks 5-8</div><h4>Black History Month push</h4><ul><li>Schools &amp; agencies for February events</li><li>First 3 webstores, weekly report</li><li>You: first orders, free mockups, reviews</li></ul><div class="res">First orders &amp; case study</div></div>
+   <div class="ph"><div class="dot"></div><div class="wks">Weeks 9-13</div><h4>Spring, grad &amp; summer</h4><ul><li>Graduation, field day, DYCD summer</li><li>Reorder reminders, tune keywords</li><li>You: visit 3-5 schools with samples</li></ul><div class="res">6+ accounts &amp; a spring pipeline</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 16 DECISION -->
+<section class="slide dark" id="s-dec">
+ <div class="wrap">
+  <div class="eyebrow rv">Day 90 checkpoint</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">We decide <em>with the numbers</em></h2>
+  <div class="dec rv">
+   <div class="dc go"><div class="disp">6+</div><h4>accounts, under $750 each</h4><p>Scale ads to $2,000-$3,000 and outreach to ~210 contacts a week</p></div>
+   <div class="dc"><div class="disp">3-5</div><h4>accounts</h4><p>Keep going, sharpen messaging and landing page, extend 60 days</p></div>
+   <div class="dc"><div class="disp">&lt;3</div><h4>accounts</h4><p>Review list, offer and pricing together before spending more</p></div>
+  </div>
+  <div class="rhythm rv"><div><b>Monday</b>Weekly numbers</div><div><b>Daily</b>Quotes approved in 24 hrs</div><div><b>Friday</b>20-minute review</div></div>
+ </div>
+</section>
+
+<!-- 17 TOGETHER -->
+<section class="slide" id="s-tog">
+ <div class="wrap">
+  <div class="eyebrow rv">How we'd work together</div>
+  <h2 class="rv" style="font-size:clamp(36px,4.8vw,70px)">You print. <em>We bring the buyers.</em></h2>
+  <div class="tog rv">
+   <div class="side us"><h3>The growth engine</h3><div class="sub">Jake's team + AI</div><ul><li>AI-run outreach</li><li>Quoting support</li><li>Follow-ups</li><li>Reorder reminders</li><li>Webstore setup</li><li>Google Ads</li><li>Weekly reporting</li><li>The website</li></ul></div>
+   <div class="plus">+</div>
+   <div class="side"><h3>The shop</h3><div class="sub">65 Custom Print</div><ul><li>Production</li><li>Quality</li><li>Delivery</li><li>Customer relationships</li><li>Quote approvals</li><li>Photos &amp; samples</li></ul></div>
+  </div>
+  <div class="score rv">Shared scoreboard: <span>Accounts</span><span>Orders</span><span>Revenue</span><span>Margin</span></div>
+  <div class="terms rv"><span class="tag">Commercial terms: to be agreed together</span><span>See <a class="link" href="https://jyan366.github.io/65cp-preview-0ecf7a/" target="_blank" rel="noopener">the website we mocked up →</a></span></div>
+ </div>
+</section>
+
+<!-- 18 NEXT -->
+<section class="slide redbg" id="s-next">
+ <div class="wrap">
+  <div class="eyebrow rv">Next steps</div>
+  <h2 class="rv" style="font-size:clamp(40px,5.6vw,84px)">Week 1 starts December 7</h2>
+  <ol class="next rv">
+   <li><div><b>Agree roles and terms</b><span>Together, so the scoreboard is shared from day one.</span></div></li>
+   <li><div><b>Send the paperwork</b><span>Logo, photos of past work, vendor IDs, W-9, M/WBE certificate, insurance.</span></div></li>
+   <li><div><b>Pick 8-10 best sellers &amp; a price grid</b><span>Plus lead times and minimums, so quotes go out in 24 hours.</span></div></li>
+   <li><div><b>Plan capacity together</b><span>~3 orders/week by month 12, ~10 by month 24: what the shop handles, and when to add help.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<script>
+(function(){
+ const slides=[...document.querySelectorAll('.slide')];
+ const N=slides.length, dots=document.getElementById('dots'), bar=document.getElementById('bar'), cnt=document.getElementById('count');
+ let cur=0;
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.onclick=()=>go(i);dots.appendChild(b)});
+ const pad=n=>String(n).padStart(2,'0');
+ function setCur(i){cur=i;bar.style.width=((i+1)/N*100)+'%';cnt.textContent=pad(i+1)+' / '+pad(N);
+  [...dots.children].forEach((d,j)=>d.classList.toggle('on',j===i));
+  document.body.classList.toggle('ondark',slides[i].classList.contains('dark')||slides[i].classList.contains('redbg'));}
+ function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:'smooth',block:'start'});}
+ function animate(s){
+  s.querySelectorAll('[data-w]').forEach(el=>el.style.width=el.dataset.w+'%');
+  const ch=s.querySelector('#chart'); if(ch){const max=3400;ch.querySelectorAll('.b').forEach(b=>b.style.height=(Math.max(b.dataset.v/max*100,1.5))+'%');
+   const gl=ch.querySelector('.goal-line');gl.style.bottom=(1000/max*100)+'%';}
+ }
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');animate(e.target);}})},{threshold:.25});
+ slides.forEach(s=>io.observe(s));
+ function onScroll(){const mid=window.innerHeight*0.45;let best=0;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)best=i});if(best!==cur||!bar.style.width)setCur(best)}
+ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+ addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)&&!e.shiftKey){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)||(e.key===' '&&e.shiftKey)){e.preventDefault();go(cur-1)}
+  else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(N-1)}});
+ document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('prev').onclick=()=>go(cur-1);
+ if(location.search.includes('static')){slides.forEach(s=>{s.classList.add('in');animate(s)})}
+})();
+</script>
+</body>
+</html>
